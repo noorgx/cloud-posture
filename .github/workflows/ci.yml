@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v6
-      - run: uvx ruff@0.14.9 check remediation lake dashboard seed
+      - run: uvx ruff@0.14.9 check remediation lake dashboard seed scripts/report.py
 
   terraform:
     runs-on: ubuntu-latest

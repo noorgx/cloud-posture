@@ -8,7 +8,7 @@ import plotly.express as px
 import streamlit as st
 
 sys.path.insert(0, os.path.dirname(__file__))
-import posture_lake as lake  # noqa: E402
+import posture_lake as lake
 
 st.set_page_config(page_title="Cloud posture", layout="wide")
 PROVIDER_COLORS = {"AWS": "#E69F00", "Azure": "#0072B2", "M365": "#009E73"}

@@ -9,7 +9,6 @@ import time
 from datetime import UTC, datetime
 
 import boto3
-
 import handlers
 
 INTERVAL = int(os.environ.get("INTERVAL_SECONDS", "30"))
