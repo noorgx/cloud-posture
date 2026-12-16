@@ -1,0 +1,29 @@
+# Subset of AWS Config managed rules matching the scanner's checks (CIS AWS Foundations v3.0).
+Resources:
+  S3BucketLevelPublicAccessProhibited:
+    Type: AWS::Config::ConfigRule
+    Properties: { ConfigRuleName: s3-bucket-level-public-access-prohibited, Source: { Owner: AWS, SourceIdentifier: S3_BUCKET_LEVEL_PUBLIC_ACCESS_PROHIBITED } }
+  S3DefaultEncryptionKms:
+    Type: AWS::Config::ConfigRule
+    Properties: { ConfigRuleName: s3-default-encryption-kms, Source: { Owner: AWS, SourceIdentifier: S3_DEFAULT_ENCRYPTION_KMS } }
+  RestrictedSsh:
+    Type: AWS::Config::ConfigRule
+    Properties: { ConfigRuleName: restricted-ssh, Source: { Owner: AWS, SourceIdentifier: INCOMING_SSH_DISABLED } }
+  MfaEnabledForConsole:
+    Type: AWS::Config::ConfigRule
+    Properties: { ConfigRuleName: mfa-enabled-for-iam-console-access, Source: { Owner: AWS, SourceIdentifier: MFA_ENABLED_FOR_IAM_CONSOLE_ACCESS } }
+  AccessKeysRotated:
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: access-keys-rotated
+      InputParameters: { maxAccessKeyAge: "90" }
+      Source: { Owner: AWS, SourceIdentifier: ACCESS_KEYS_ROTATED }
+  IamUserNoPoliciesCheck:
+    Type: AWS::Config::ConfigRule
+    Properties: { ConfigRuleName: iam-user-no-policies-check, Source: { Owner: AWS, SourceIdentifier: IAM_USER_NO_POLICIES_CHECK } }
+  MultiRegionCloudTrail:
+    Type: AWS::Config::ConfigRule
+    Properties: { ConfigRuleName: multi-region-cloudtrail-enabled, Source: { Owner: AWS, SourceIdentifier: MULTI_REGION_CLOUD_TRAIL_ENABLED } }
+  EbsEncryptedByDefault:
+    Type: AWS::Config::ConfigRule
+    Properties: { ConfigRuleName: ec2-ebs-encryption-by-default, Source: { Owner: AWS, SourceIdentifier: EC2_EBS_ENCRYPTION_BY_DEFAULT } }

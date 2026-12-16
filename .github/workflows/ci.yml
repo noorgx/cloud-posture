@@ -1,0 +1,47 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+  schedule: [{ cron: "0 6 * * *" }]   # daily posture run once accounts are connected
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: rust } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: clippy, rustfmt }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: rust }
+      - run: cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx ruff@0.14.9 check remediation lake dashboard seed
+
+  terraform:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { dir: [guardrails/aws, guardrails/azure] } }
+    defaults: { run: { working-directory: "${{ matrix.dir }}" } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check && terraform init -backend=false && terraform validate
+      - uses: bridgecrewio/checkov-action@v12
+        with: { directory: "${{ matrix.dir }}", quiet: true, soft_fail: true }
+
+  demo:
+    needs: [rust]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose --profile jobs build
+      - run: bash scripts/demo.sh
+      - uses: actions/upload-artifact@v5
+        with: { name: evidence, path: "out/evidence-*.zip" }
