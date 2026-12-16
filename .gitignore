@@ -1,0 +1,9 @@
+.cache/
+target/
+out/
+__pycache__/
+*.pyc
+guardrails/*/.terraform/
+guardrails/aws/build/
+*.tfstate*
+.playwright-mcp/
