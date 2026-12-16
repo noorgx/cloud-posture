@@ -1,0 +1,10 @@
+{
+  "_note": "Sample in the shape of Maester (Pester) test results; tenant is fictional.",
+  "TenantId": "0b6f8f1e-0000-4000-8000-0000000000aa",
+  "Tests": [
+    {"Name": "MT.1001: At least one Conditional Access policy is configured with device compliance", "Result": "Failed", "ResultDetail": {"TestResult": "No CA policy requires a compliant device."}},
+    {"Name": "MT.1005: All Conditional Access policies exclude at least one emergency access account", "Result": "Passed"},
+    {"Name": "MT.1007: Users must not be able to consent to applications from unverified publishers", "Result": "Failed", "ResultDetail": {"TestResult": "User consent: allowed for all apps."}},
+    {"Name": "MT.1011: Skipped test", "Result": "Skipped"}
+  ]
+}

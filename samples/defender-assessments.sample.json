@@ -1,0 +1,24 @@
+{
+  "_note": "Sample of an Azure Resource Graph query over securityresources (microsoft.security/assessments); ids are fictional. controlKey is added by the export query for mapping.",
+  "data": [
+    {"controlKey": "azure.storage.public_blob", "location": "westeurope", "properties": {"displayName": "Storage account public access should be disallowed",
+      "status": {"code": "Unhealthy", "description": "allowBlobPublicAccess is true"}, "metadata": {"severity": "Medium", "remediationDescription": "Set allowBlobPublicAccess to false."},
+      "resourceDetails": {"Id": "/subscriptions/7c1d0a3e-0000-4000-8000-00000000a001/resourceGroups/rg-web/providers/Microsoft.Storage/storageAccounts/stwebassets"}}},
+    {"controlKey": "azure.storage.public_blob", "location": "westeurope", "properties": {"displayName": "Storage account public access should be disallowed",
+      "status": {"code": "Healthy"}, "metadata": {"severity": "Medium"},
+      "resourceDetails": {"Id": "/subscriptions/7c1d0a3e-0000-4000-8000-00000000a001/resourceGroups/rg-data/providers/Microsoft.Storage/storageAccounts/stdatalake"}}},
+    {"controlKey": "azure.nsg.mgmt_ports", "location": "westeurope", "properties": {"displayName": "Management ports should be closed on your virtual machines",
+      "status": {"code": "Unhealthy", "description": "NSG allows 22 from Internet"}, "metadata": {"severity": "High", "remediationDescription": "Use just-in-time VM access or Bastion."},
+      "resourceDetails": {"Id": "/subscriptions/7c1d0a3e-0000-4000-8000-00000000a001/resourceGroups/rg-ops/providers/Microsoft.Compute/virtualMachines/vm-jump01"}}},
+    {"controlKey": "azure.sql.tde", "location": "northeurope", "properties": {"displayName": "Transparent Data Encryption on SQL databases should be enabled",
+      "status": {"code": "Healthy"}, "metadata": {"severity": "Low"},
+      "resourceDetails": {"Id": "/subscriptions/7c1d0a3e-0000-4000-8000-00000000a001/resourceGroups/rg-data/providers/Microsoft.Sql/servers/sql-prod/databases/orders"}}},
+    {"controlKey": "azure.defender.servers", "location": "global", "properties": {"displayName": "Azure Defender for servers should be enabled",
+      "status": {"code": "Unhealthy", "description": "Plan off"}, "metadata": {"severity": "High", "remediationDescription": "Enable the Defender for Servers plan."},
+      "resourceDetails": {"Id": "/subscriptions/7c1d0a3e-0000-4000-8000-00000000a001"}}},
+    {"controlKey": "azure.keyvault.purge", "location": "westeurope", "properties": {"displayName": "Key vaults should have deletion protection enabled",
+      "status": {"code": "Unhealthy", "description": "purge protection off"}, "metadata": {"severity": "Medium", "remediationDescription": "Enable purge protection."},
+      "resourceDetails": {"Id": "/subscriptions/7c1d0a3e-0000-4000-8000-00000000a001/resourceGroups/rg-sec/providers/Microsoft.KeyVault/vaults/kv-app"}}},
+    {"controlKey": "azure.sql.tde", "location": "westeurope", "properties": {"displayName": "n/a", "status": {"code": "NotApplicable"}, "metadata": {}, "resourceDetails": {"Id": "/subscriptions/x"}}}
+  ]
+}

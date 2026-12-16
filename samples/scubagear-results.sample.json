@@ -1,0 +1,17 @@
+{
+  "_note": "Sample in the shape of CISA ScubaGear ScubaResults.json; tenant is fictional.",
+  "MetaData": {"TenantId": "0b6f8f1e-0000-4000-8000-0000000000aa", "DisplayName": "Acme (sample)", "Tool": "ScubaGear"},
+  "Results": {
+    "AAD": [{"GroupName": "Phishing-Resistant MFA", "Controls": [
+      {"Control ID": "MS.AAD.3.1v1", "Requirement": "Phishing-resistant MFA shall be enforced for all users.", "Result": "Fail", "Criticality": "Shall", "Details": "2 of 3 policies exclude service accounts"}]},
+      {"GroupName": "Legacy Authentication", "Controls": [
+      {"Control ID": "MS.AAD.1.1v1", "Requirement": "Legacy authentication shall be blocked.", "Result": "Pass", "Criticality": "Shall", "Details": "Blocked by CA-001"}]},
+      {"GroupName": "Highly Privileged Users", "Controls": [
+      {"Control ID": "MS.AAD.7.1v1", "Requirement": "A minimum of two users and a maximum of eight users shall be provisioned with the Global Administrator role.", "Result": "Fail", "Criticality": "Shall", "Details": "11 Global Administrators"}]}],
+    "EXO": [{"GroupName": "Automatic Forwarding", "Controls": [
+      {"Control ID": "MS.EXO.1.1v1", "Requirement": "Automatic forwarding to external domains shall be disabled.", "Result": "Pass", "Criticality": "Shall", "Details": ""}]}],
+    "SharePoint": [{"GroupName": "External Sharing", "Controls": [
+      {"Control ID": "MS.SHAREPOINT.1.1v1", "Requirement": "External sharing for SharePoint shall be limited to existing guests or only people in the organization.", "Result": "Warning", "Criticality": "Should", "Details": "Anyone links allowed"},
+      {"Control ID": "MS.SHAREPOINT.9.9v1", "Requirement": "Not checked", "Result": "N/A", "Criticality": "Should", "Details": ""}]}]
+  }
+}

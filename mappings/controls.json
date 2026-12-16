@@ -1,0 +1,21 @@
+{
+  "_doc": "Source control id -> framework requirements. Our AWS checks carry their mapping in code; these cover the tools we ingest.",
+  "S3.8":        { "title": "S3 general purpose buckets should block public access", "cis": "AWS 2.1.4", "iso": ["A.8.3"], "soc2": ["CC6.1"] },
+  "EC2.19":      { "title": "Security groups should not allow unrestricted access to high-risk ports", "cis": "AWS 5.2", "iso": ["A.8.20"], "soc2": ["CC6.6"] },
+  "IAM.5":       { "title": "MFA should be enabled for all IAM users that have a console password", "cis": "AWS 1.10", "iso": ["A.5.17", "A.8.5"], "soc2": ["CC6.1"] },
+  "IAM.3":       { "title": "IAM users' access keys should be rotated every 90 days or less", "cis": "AWS 1.14", "iso": ["A.5.17"], "soc2": ["CC6.1"] },
+  "GuardDuty.1": { "title": "GuardDuty should be enabled", "cis": "AWS 4.16", "iso": ["A.8.16"], "soc2": ["CC7.2"] },
+  "azure.storage.public_blob":  { "title": "Storage account public access should be disallowed", "cis": "Azure 3.7", "iso": ["A.8.3"], "soc2": ["CC6.1"] },
+  "azure.nsg.mgmt_ports":       { "title": "Management ports should be closed on your virtual machines", "cis": "Azure 6.1", "iso": ["A.8.20"], "soc2": ["CC6.6"] },
+  "azure.sql.tde":              { "title": "Transparent Data Encryption on SQL databases should be enabled", "cis": "Azure 4.1.5", "iso": ["A.8.24"], "soc2": ["CC6.1"] },
+  "azure.defender.servers":     { "title": "Azure Defender for servers should be enabled", "cis": "Azure 2.1.1", "iso": ["A.8.7"], "soc2": ["CC7.1"] },
+  "azure.keyvault.purge":       { "title": "Key vaults should have deletion protection enabled", "cis": "Azure 8.5", "iso": ["A.8.13"], "soc2": ["A1.2"] },
+  "MS.AAD.3.1v1":  { "title": "Phishing-resistant MFA shall be enforced for all users", "cis": "M365 5.2.2.3", "iso": ["A.8.5"], "soc2": ["CC6.1"] },
+  "MS.AAD.1.1v1":  { "title": "Legacy authentication shall be blocked", "cis": "M365 5.2.2.2", "iso": ["A.8.5"], "soc2": ["CC6.1"] },
+  "MS.AAD.7.1v1":  { "title": "A minimum of two users and a maximum of eight users shall be provisioned with the Global Administrator role", "cis": "M365 1.1.3", "iso": ["A.5.15", "A.8.2"], "soc2": ["CC6.3"] },
+  "MS.EXO.1.1v1":  { "title": "Automatic forwarding to external domains shall be disabled", "cis": "M365 6.2.1", "iso": ["A.5.14"], "soc2": ["CC6.7"] },
+  "MS.SHAREPOINT.1.1v1": { "title": "External sharing for SharePoint shall be limited to existing guests or only people in the organization", "cis": "M365 7.2.3", "iso": ["A.5.14", "A.8.3"], "soc2": ["CC6.1"] },
+  "MT.1001": { "title": "At least one Conditional Access policy is configured with device compliance", "cis": "M365 5.2.2.5", "iso": ["A.8.1"], "soc2": ["CC6.8"] },
+  "MT.1005": { "title": "All Conditional Access policies exclude at least one emergency access account", "cis": "M365 1.1.2", "iso": ["A.5.29"], "soc2": ["A1.2"] },
+  "MT.1007": { "title": "Users must not be able to consent to applications from unverified publishers", "cis": "M365 5.1.5.2", "iso": ["A.5.19"], "soc2": ["CC6.1"] }
+}

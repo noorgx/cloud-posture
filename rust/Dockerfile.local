@@ -1,0 +1,6 @@
+# Local shortcut: package a binary already built in the cargo cache container (CI uses rust/Dockerfile).
+FROM debian:trixie-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY posture /usr/local/bin/posture
+WORKDIR /work
+ENTRYPOINT ["posture"]

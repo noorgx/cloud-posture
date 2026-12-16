@@ -1,0 +1,26 @@
+{
+  "_note": "Sample in the AWS Security Finding Format (ASFF); account ids and resources are fictional.",
+  "Findings": [
+    {"Id": "f-1", "Title": "S3 general purpose buckets should block public access", "AwsAccountId": "210987654321", "Severity": {"Label": "HIGH"},
+     "Compliance": {"Status": "FAILED", "SecurityControlId": "S3.8"}, "Description": "Bucket allows public access.",
+     "Resources": [{"Id": "arn:aws:s3:::prod-static-site", "Type": "AwsS3Bucket", "Region": "eu-west-1"}],
+     "Remediation": {"Recommendation": {"Text": "Enable S3 Block Public Access."}}},
+    {"Id": "f-2", "Title": "S3 general purpose buckets should block public access", "AwsAccountId": "210987654321", "Severity": {"Label": "INFORMATIONAL"},
+     "Compliance": {"Status": "PASSED", "SecurityControlId": "S3.8"}, "Description": "",
+     "Resources": [{"Id": "arn:aws:s3:::prod-data-lake", "Type": "AwsS3Bucket", "Region": "eu-west-1"}]},
+    {"Id": "f-3", "Title": "Security groups should not allow unrestricted access to high-risk ports", "AwsAccountId": "210987654321", "Severity": {"Label": "HIGH"},
+     "Compliance": {"Status": "FAILED", "SecurityControlId": "EC2.19"}, "Description": "Port 3389 open to 0.0.0.0/0.",
+     "Resources": [{"Id": "arn:aws:ec2:eu-west-1:210987654321:security-group/sg-0aa1", "Type": "AwsEc2SecurityGroup", "Region": "eu-west-1"}]},
+    {"Id": "f-4", "Title": "MFA should be enabled for all IAM users that have a console password", "AwsAccountId": "210987654321", "Severity": {"Label": "MEDIUM"},
+     "Compliance": {"Status": "FAILED", "SecurityControlId": "IAM.5"}, "Description": "",
+     "Resources": [{"Id": "arn:aws:iam::210987654321:user/contractor-ops", "Type": "AwsIamUser", "Region": "us-east-1"}]},
+    {"Id": "f-5", "Title": "IAM users' access keys should be rotated every 90 days or less", "AwsAccountId": "210987654321", "Severity": {"Label": "MEDIUM"},
+     "Compliance": {"Status": "PASSED", "SecurityControlId": "IAM.3"}, "Description": "",
+     "Resources": [{"Id": "arn:aws:iam::210987654321:user/ci", "Type": "AwsIamUser", "Region": "us-east-1"}]},
+    {"Id": "f-6", "Title": "GuardDuty should be enabled", "AwsAccountId": "210987654321", "Severity": {"Label": "HIGH"},
+     "Compliance": {"Status": "FAILED", "SecurityControlId": "GuardDuty.1"}, "Description": "GuardDuty is not enabled in ap-southeast-1.",
+     "Resources": [{"Id": "AWS::::Account:210987654321", "Type": "AwsAccount", "Region": "ap-southeast-1"}]},
+    {"Id": "f-7", "Title": "Not applicable control", "AwsAccountId": "210987654321", "Severity": {"Label": "INFORMATIONAL"},
+     "Compliance": {"Status": "NOT_AVAILABLE", "SecurityControlId": "RDS.2"}, "Resources": [{"Id": "x"}]}
+  ]
+}
