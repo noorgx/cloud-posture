@@ -59,11 +59,12 @@ Sample compliance report: [docs/sample-compliance-report.html](docs/sample-compl
 ## Screenshots
 
 <!-- gallery:screenshots:start -->
-3 screenshots from local runs (showcase, not client data).
+5 screenshots from local runs (showcase, not client data).
 
 <table>
 <tr><td width="50%" valign="top"><a href="docs/screenshots/01-posture.png"><img src="docs/screenshots/01-posture.png" alt="Posture dashboard: CIS, ISO 27001:2022 and SOC 2 scores across AWS, Azure and Microsoft 365"></a><br><sub>Posture dashboard: CIS, ISO 27001:2022 and SOC 2 scores across AWS, Azure and Microsoft 365</sub></td><td width="50%" valign="top"><a href="docs/screenshots/02-remediation-log.png"><img src="docs/screenshots/02-remediation-log.png" alt="Remediation log: 17 actions, 14 fixed, 2 users quarantined, 1 skipped as a documented exception"></a><br><sub>Remediation log: 17 actions, 14 fixed, 2 users quarantined, 1 skipped as a documented exception</sub></td></tr>
-<tr><td width="50%" valign="top"><a href="docs/screenshots/03-compliance-report.png"><img src="docs/screenshots/03-compliance-report.png" alt="Sample compliance report built from the verified evidence pack"></a><br><sub>Sample compliance report built from the verified evidence pack</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/03-compliance-report.png"><img src="docs/screenshots/03-compliance-report.png" alt="Sample compliance report built from the verified evidence pack"></a><br><sub>Sample compliance report built from the verified evidence pack</sub></td><td width="50%" valign="top"><a href="docs/screenshots/04-demo-run.png"><img src="docs/screenshots/04-demo-run.png" alt="Fresh demo run: 19 failing to 5 after 17 actions in 0.36 s; evidence pack re-verifies; SSH drift closed in 30.1 s"></a><br><sub>Fresh demo run: 19 failing to 5 after 17 actions in 0.36 s; evidence pack re-verifies; SSH drift closed in 30.1 s</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/05-failing-now.png"><img src="docs/screenshots/05-failing-now.png" alt="Failing now and the remediation log (lab sets key age 0 days so Moto's new keys count as old; production 90)"></a><br><sub>Failing now and the remediation log (lab sets key age 0 days so Moto's new keys count as old; production 90)</sub></td></tr>
 </table>
 <!-- gallery:screenshots:end -->
 
