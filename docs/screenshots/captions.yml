@@ -1,0 +1,3 @@
+01-posture.png: "Posture dashboard: CIS, ISO 27001:2022 and SOC 2 scores across AWS, Azure and Microsoft 365"
+02-remediation-log.png: "Remediation log: 17 actions, 14 fixed, 2 users quarantined, 1 skipped as a documented exception"
+03-compliance-report.png: "Sample compliance report built from the verified evidence pack"
